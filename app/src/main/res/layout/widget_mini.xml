@@ -1,0 +1,29 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+  <ImageView android:id="@+id/backdrop" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/mini_1" android:importantForAccessibility="no" />
+  <LinearLayout android:id="@+id/body" android:layoutDirection="ltr" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingHorizontal="5dp" android:paddingTop="3dp" android:paddingBottom="7dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:baselineAligned="false" android:orientation="horizontal">
+      <TextView android:id="@+id/aname" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="0.35" android:gravity="center_vertical|start" android:text="5h" android:textColor="#C3F4F6" android:textStyle="normal" android:includeFontPadding="false" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="7dp" android:autoSizeMaxTextSize="15sp" android:autoSizeStepGranularity="1px" android:fontFamily="sans-serif" android:fontFeatureSettings="tnum" android:textSize="15sp" />
+      <ImageView android:id="@+id/aface" android:layout_width="0dp" android:layout_weight="0.65"
+          android:layout_height="17dp" android:layout_gravity="center_vertical" android:layout_marginStart="2dp"
+          android:scaleType="fitEnd" android:paddingEnd="1dp" android:visibility="gone" />
+      <TextView android:id="@+id/a" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="0.65" android:gravity="center_vertical|end" android:text="—" android:textColor="#F1FFFF" android:textStyle="normal" android:includeFontPadding="false" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="7dp" android:autoSizeMaxTextSize="19sp" android:autoSizeStepGranularity="1px" android:fontFamily="sans-serif" android:fontFeatureSettings="tnum" android:textSize="19sp" android:letterSpacing="-0.021" android:layout_marginStart="2dp" />
+    </LinearLayout>
+    <ImageView android:id="@+id/abar" android:layout_width="match_parent" android:layout_height="2dp" android:scaleType="fitXY" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:baselineAligned="false" android:orientation="horizontal">
+      <TextView android:id="@+id/bname" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="0.35" android:gravity="center_vertical|start" android:text="7d" android:textColor="#C3F4F6" android:textStyle="normal" android:includeFontPadding="false" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="7dp" android:autoSizeMaxTextSize="15sp" android:autoSizeStepGranularity="1px" android:fontFamily="sans-serif" android:fontFeatureSettings="tnum" android:textSize="15sp" />
+      <ImageView android:id="@+id/bface" android:layout_width="0dp" android:layout_weight="0.65"
+          android:layout_height="17dp" android:layout_gravity="center_vertical" android:layout_marginStart="2dp"
+          android:scaleType="fitEnd" android:paddingEnd="1dp" android:visibility="gone" />
+      <TextView android:id="@+id/b" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="0.65" android:gravity="center_vertical|end" android:text="—" android:textColor="#F1FFFF" android:textStyle="normal" android:includeFontPadding="false" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="7dp" android:autoSizeMaxTextSize="19sp" android:autoSizeStepGranularity="1px" android:fontFamily="sans-serif" android:fontFeatureSettings="tnum" android:textSize="19sp" android:letterSpacing="-0.021" android:layout_marginStart="2dp" />
+    </LinearLayout>
+    <ImageView android:id="@+id/bbar" android:layout_width="match_parent" android:layout_height="2dp" android:scaleType="fitXY" android:importantForAccessibility="no" />
+  </LinearLayout>
+  <!-- Two full-height sibling targets include the bars and the outer padding. -->
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+      android:orientation="horizontal" android:layoutDirection="ltr" android:baselineAligned="false">
+    <FrameLayout android:id="@+id/mini_open" android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="35" android:focusable="true" android:importantForAccessibility="yes" />
+    <FrameLayout android:id="@+id/mini_refresh" android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="65" android:focusable="true" android:importantForAccessibility="yes" />
+  </LinearLayout>
+</FrameLayout>

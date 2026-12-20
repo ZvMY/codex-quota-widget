@@ -1,0 +1,37 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <application android:icon="@mipmap/launcher" android:roundIcon="@mipmap/launcher" android:label="Quota" android:theme="@style/Theme" android:allowBackup="false" android:usesCleartextTraffic="false" android:fullBackupContent="false">
+  <activity android:name=".Main" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+   <intent-filter>
+    <action android:name="android.intent.action.VIEW"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <category android:name="android.intent.category.BROWSABLE"/>
+    <data android:scheme="quota-local" android:host="open"/>
+   </intent-filter>
+  </activity>
+  <receiver android:name=".MiniWidget" android:exported="false" android:label="Quota · Mini">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_mini"/>
+  </receiver>
+  <receiver android:name=".SmallWidget" android:exported="false" android:label="Quota · Small">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_small"/>
+  </receiver>
+  <receiver android:name=".Widget" android:exported="false" android:label="Quota · Medium">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <intent-filter>
+    <action android:name="local.yuqi.quota.WIDGET_REFRESH"/>
+    <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+   </intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+  </receiver>
+  <receiver android:name=".LargeWidget" android:exported="false" android:label="Quota · Large">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_large"/>
+  </receiver>
+  <service android:name=".Sync" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE"/>
+ </application>
+</manifest>
