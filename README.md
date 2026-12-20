@@ -13,7 +13,7 @@
 | Android 11 及以上 | [安卓 APK](https://github.com/ZvMY/codex-quota-widget/raw/refs/heads/main/downloads/v1.0.0/Codex-Quota-Android.apk) | 在手机上安装，打开「Codex 额度」 |
 | Mac | [Mac 同步程序 ZIP](https://github.com/ZvMY/codex-quota-widget/raw/refs/heads/main/downloads/v1.0.0/Codex-Quota-Mac.zip) | 解压，双击「启动额度同步.command」 |
 
-[查看所有版本](./downloads/) · [反馈问题](https://github.com/ZvMY/codex-quota-widget/issues)
+[最新发布与版本说明](https://github.com/ZvMY/codex-quota-widget/releases/latest) · [下载目录](./downloads/) · [反馈问题](https://github.com/ZvMY/codex-quota-widget/issues)
 
 ## 第一次使用
 
