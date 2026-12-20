@@ -22,7 +22,7 @@ jobs:
           set -euo pipefail
           revision=4dd005c39bd7beace9a3b1c6fdd61b038470361e
           for file in Codex-Quota-Android.apk Codex-Quota-Mac.zip; do
-            gh api "repos/$GH_REPO/contents/downloads/v1.0.0/$file?ref=$revision" -H 'Accept: application/vnd.github.raw+json' > "$file"
+            gh api "repos/$GH_REPO/contents/downloads/v1.0.0/$file?ref=$revision" --jq '.content' | base64 --decode > "$file"
           done
           sha256sum --check - <<'SUMS'
           90f039cda4daefbced3cc934aef445e4567c303485849d65a5a4b2c6183a0f34  Codex-Quota-Android.apk
@@ -50,6 +50,6 @@ jobs:
           
           </details>
           NOTES
-          gh release create v1.0.0 --repo "$GH_REPO" --target "$revision" \
+          gh release create v1.0.0 --repo "$GH_REPO" --target "$GITHUB_SHA" \
             --title 'Codex 额度 v1.0.0 · 安卓桌面小组件' --notes-file notes.md \
             Codex-Quota-Android.apk Codex-Quota-Mac.zip
