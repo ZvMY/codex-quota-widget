@@ -1,0 +1,28 @@
+name: Withdraw incorrect v1.0.0 release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/withdraw-v1.yml']
+permissions:
+  contents: write
+jobs:
+  withdraw:
+    if: github.repository == 'ZvMY/codex-quota-widget'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify the exact release and tag before withdrawal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          rel="repos/$GH_REPO/releases/489773719"
+          tag="repos/$GH_REPO/git/ref/tags/v1.0.0"
+          expected=921bdbf090a1b03fb13ef13cfdfda11a19ae33f6
+          gh api "$rel" | jq -e '.tag_name == "v1.0.0" and .id == 489773719 and ([.assets[].id] | sort) == [909413075,909413079]' >/dev/null
+          test "$(gh api "$tag" --jq '.object.sha')" = "$expected"
+          gh api -X DELETE "$rel"
+          test "$(gh api "$tag" --jq '.object.sha')" = "$expected"
+          gh api -X DELETE "repos/$GH_REPO/git/refs/tags/v1.0.0"
