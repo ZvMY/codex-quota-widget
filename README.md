@@ -1,8 +1,8 @@
 # Quota · 安卓版 Codex 额度小组件
 
-在安卓桌面查看 Codex 的 **5 小时和每周剩余额度**，以及下一次重置时间。手机可直接连接账号，无需电脑、局域网配对或常驻的同步程序。也可以免登录手动记录。
+在安卓桌面查看 Codex 的 **5 小时和每周剩余额度**，以及下一次重置时间。手机可直接连接账号，无需电脑、局域网配对或常驻的同步程序。仓库侧栏提到的 Mac 同步仅适用于已撤回的旧版。也可以免登录手动记录。
 
-**[下载 Quota 1.8.4 APK](https://github.com/ZvMY/codex-quota-widget/releases/download/v1.8.4/Quota-1.8.4.apk)**　·　[发布说明与校验文件](https://github.com/ZvMY/codex-quota-widget/releases/tag/v1.8.4)　·　[版本记录](CHANGELOG.md)
+**[下载 Quota 1.8.4 APK](https://raw.githubusercontent.com/ZvMY/codex-quota-widget/v1.8.4/downloads/Quota-1.8.4.apk)**　·　[发布说明](https://github.com/ZvMY/codex-quota-widget/releases/tag/v1.8.4)　·　[版本记录](CHANGELOG.md)
 
 适用于 Android 8.0 及以上。支持中文和英文。Quota 是独立开发的非官方应用，显示 Codex 的用量限制，不显示普通 ChatGPT 消息数或 API 余额。
 
@@ -41,7 +41,7 @@
 
 ## 校验与开发
 
-下载发布页的 `SHA256SUMS.txt` 和 APK，放在同一目录下运行 `sha256sum -c SHA256SUMS.txt`。本版 APK 的 SHA-256 为
+下载 [SHA256SUMS.txt](https://raw.githubusercontent.com/ZvMY/codex-quota-widget/v1.8.4/downloads/SHA256SUMS.txt) 和 APK，放在同一目录下运行 `sha256sum -c SHA256SUMS.txt`。本版 APK 的 SHA-256 为
 
 ```text
 431483ab2572dfa9b5b9cf9441d47b256a07593287ff48dcfb22a8d076252fa2
